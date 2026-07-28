@@ -56,7 +56,7 @@ pub async fn unregister_hotkey(
 }
 
 pub fn register_default_hotkey(app_handle: &AppHandle) -> Result<(), String> {
-    let default_hotkey = "Ctrl+Shift+R";
+    let default_hotkey = "Ctrl+Alt";
     let app_handle = app_handle.clone();
     app_handle.global_shortcut().on_shortcut(
         default_hotkey,

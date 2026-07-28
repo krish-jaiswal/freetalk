@@ -13,10 +13,10 @@ export function RecordingOverlay() {
 
   return (
     <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 animate-slide-up">
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 p-6 min-w-[360px] max-w-md">
+      <div className="bg-white dark:bg-zinc-900 rounded-xl shadow-2xl border border-zinc-200 dark:border-zinc-700 p-6 min-w-[340px] max-w-md">
         {isTranscribing ? (
           <div className="flex flex-col items-center gap-3 py-4">
-            <Loader2 className="w-8 h-8 text-brand-600 animate-spin" />
+            <Loader2 className="w-8 h-8 text-zinc-600 dark:text-zinc-400 animate-spin" />
             <p className="text-sm text-gray-600 dark:text-gray-400">Transcribing audio...</p>
           </div>
         ) : (

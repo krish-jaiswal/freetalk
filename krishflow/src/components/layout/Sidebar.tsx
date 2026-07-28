@@ -19,10 +19,10 @@ const navItems = [
 
 export function Sidebar() {
   return (
-    <aside className="w-56 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 flex flex-col shrink-0">
-      <div className="h-14 flex items-center gap-2 px-4 border-b border-gray-200 dark:border-gray-800">
-        <Mic className="w-6 h-6 text-brand-600" />
-        <span className="font-bold text-lg text-gray-900 dark:text-gray-100">KrishFlow</span>
+    <aside className="w-52 bg-white dark:bg-zinc-950 border-r border-zinc-200 dark:border-zinc-800 flex flex-col shrink-0">
+      <div className="h-14 flex items-center gap-2 px-4 border-b border-zinc-200 dark:border-zinc-800">
+        <Mic className="w-5 h-5 text-zinc-700 dark:text-zinc-300" />
+        <span className="font-semibold text-base text-zinc-900 dark:text-zinc-100">KrishFlow</span>
       </div>
 
       <nav className="flex-1 px-3 py-4 space-y-1">
@@ -41,8 +41,8 @@ export function Sidebar() {
         ))}
       </nav>
 
-      <div className="px-4 py-3 border-t border-gray-200 dark:border-gray-800">
-        <p className="text-xs text-gray-400 dark:text-gray-600">KrishFlow v1.0.0</p>
+      <div className="px-4 py-3 border-t border-zinc-200 dark:border-zinc-800">
+        <p className="text-xs text-zinc-400 dark:text-zinc-500">KrishFlow v1.0.0</p>
       </div>
     </aside>
   );

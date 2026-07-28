@@ -75,7 +75,7 @@ export function Settings() {
   if (!isLoaded) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="w-8 h-8 border-2 border-brand-600 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-zinc-600 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -103,15 +103,13 @@ export function Settings() {
       <SettingsSection title="General" description="Basic application settings">
         <div className="space-y-4">
           <div>
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Hotkey</label>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 mb-2">
-              Press keys to record a new shortcut
+            <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Global Hotkey</label>
+            <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-0.5 mb-2">
+              Click the field and press your desired key combination
             </p>
-            <Input
+            <HotkeyRecorder
               value={settings.hotkey}
-              onChange={(e) => updateSetting("hotkey", e.target.value)}
-              placeholder="Ctrl+Shift+R"
-              className="max-w-xs font-mono"
+              onChange={(v) => updateSetting("hotkey", v)}
             />
           </div>
 
@@ -238,7 +236,7 @@ export function Settings() {
                         disabled={downloadingModel === model.name}
                       >
                         {downloadingModel === model.name ? (
-                          <div className="w-4 h-4 border-2 border-brand-600 border-t-transparent rounded-full animate-spin" />
+                          <div className="w-4 h-4 border-2 border-zinc-600 border-t-transparent rounded-full animate-spin" />
                         ) : (
                           <>
                             <Download className="w-3.5 h-3.5 mr-1" />
@@ -579,5 +577,50 @@ function ProfileModal({
         </div>
       </div>
     </Modal>
+  );
+}
+
+function HotkeyRecorder({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const [isRecording, setIsRecording] = useState(false);
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    e.preventDefault();
+    if (!isRecording) return;
+    const modifiers: string[] = [];
+    if (e.ctrlKey) modifiers.push("Ctrl");
+    if (e.altKey) modifiers.push("Alt");
+    if (e.shiftKey) modifiers.push("Shift");
+    if (e.metaKey) modifiers.push("Cmd");
+
+    const keyName = e.key === " " ? "Space" : e.key.length === 1 ? e.key.toUpperCase() : e.key;
+    if (["Control", "Alt", "Shift", "Meta"].includes(e.key)) return;
+
+    const combo = [...modifiers, keyName].join("+");
+    setIsRecording(false);
+    onChange(combo);
+  };
+
+  const startRecording = () => {
+    setIsRecording(true);
+  };
+
+  return (
+    <div
+      tabIndex={0}
+      onKeyDown={handleKeyDown}
+      onFocus={startRecording}
+      onBlur={() => { setIsRecording(false); }}
+      className={`max-w-xs px-3 py-2 rounded-md border text-sm font-mono cursor-pointer transition-colors outline-none ${
+        isRecording
+          ? "border-zinc-900 dark:border-zinc-100 ring-2 ring-zinc-400 dark:ring-zinc-500 bg-zinc-50 dark:bg-zinc-800"
+          : "border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900"
+      }`}
+    >
+      {isRecording ? (
+        <span className="text-zinc-400 dark:text-zinc-500">Press keys...</span>
+      ) : (
+        <span className="text-zinc-900 dark:text-zinc-100">{value || "Click to record"}</span>
+      )}
+    </div>
   );
 }

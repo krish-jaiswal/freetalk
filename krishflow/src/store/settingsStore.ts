@@ -9,7 +9,7 @@ interface SettingsStore {
 }
 
 const defaultSettings: AppSettings = {
-  hotkey: "Ctrl+Shift+R",
+  hotkey: "Ctrl+Alt",
   engine: "offline",
   model: "base.en",
   language: "en",

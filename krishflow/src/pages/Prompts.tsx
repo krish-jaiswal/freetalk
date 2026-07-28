@@ -100,7 +100,7 @@ export function Prompts() {
             <div className="flex items-start justify-between mb-2">
               <div>
                 <h3 className="font-medium text-gray-900 dark:text-gray-100">{prompt.name}</h3>
-                <span className="text-xs text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950 px-2 py-0.5 rounded">
+                <span className="text-xs text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded">
                   {categories.find((c) => c.value === prompt.category)?.label || prompt.category}
                 </span>
               </div>

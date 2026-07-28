@@ -16,17 +16,17 @@ export function Header() {
   const { isRecording, isTranscribing, toggleRecording } = useRecording();
 
   return (
-    <header className="h-14 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between px-6 shrink-0">
-      <h1 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{title}</h1>
+    <header className="h-14 bg-white dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between px-6 shrink-0">
+      <h1 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">{title}</h1>
 
       <button
         onClick={toggleRecording}
         disabled={isTranscribing}
-        className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-sm transition-all ${
+        className={`flex items-center gap-2 px-4 py-2 rounded-md font-medium text-sm transition-all ${
           isRecording
             ? "bg-red-600 text-white hover:bg-red-700 animate-pulse-slow"
-            : "bg-brand-600 text-white hover:bg-brand-700"
-        } disabled:opacity-50 disabled:cursor-not-allowed`}
+            : "bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200"
+        } disabled:opacity-40 disabled:cursor-not-allowed`}
       >
         {isTranscribing ? (
           <>

@@ -28,7 +28,7 @@ export function Toggle({ checked, onChange, label, description, disabled }: Togg
         <div
           className={clsx(
             "block w-10 h-6 rounded-full transition-colors",
-            checked ? "bg-brand-600" : "bg-gray-300 dark:bg-gray-600"
+            checked ? "bg-zinc-900 dark:bg-zinc-100" : "bg-zinc-200 dark:bg-zinc-700"
           )}
         />
         <div

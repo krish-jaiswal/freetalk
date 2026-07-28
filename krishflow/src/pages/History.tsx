@@ -84,11 +84,11 @@ export function History() {
                 onClick={() => setSelected(record)}
                 className={`w-full text-left p-3 rounded-lg transition-colors ${
                   selected?.id === record.id
-                    ? "bg-brand-50 dark:bg-brand-950"
-                    : "hover:bg-gray-50 dark:hover:bg-gray-800"
+                  ? "bg-zinc-100 dark:bg-zinc-800"
+                  : "hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
                 }`}
               >
-                <p className="text-sm font-medium text-gray-900 dark:text-gray-100 line-clamp-2">
+                <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100 line-clamp-2">
                   {truncateText(record.text, 60)}
                 </p>
                 <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">

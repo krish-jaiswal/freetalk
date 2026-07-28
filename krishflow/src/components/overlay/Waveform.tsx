@@ -32,7 +32,7 @@ export function Waveform({ amplitude, isRecording }: WaveformProps) {
       ctx.clearRect(0, 0, width, height);
 
       const isDark = document.documentElement.classList.contains("dark");
-      const barColor = isDark ? "#60a5fa" : "#3b82f6";
+      const barColor = isDark ? "#a1a1aa" : "#27272a";
 
       for (let i = 0; i < dataRef.current.length; i++) {
         const value = Math.min(Math.max(dataRef.current[i], 0.05), 1.0);

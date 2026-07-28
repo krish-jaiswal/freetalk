@@ -30,7 +30,7 @@ pub struct AppSettings {
 impl Default for AppSettings {
     fn default() -> Self {
         Self {
-            hotkey: "Ctrl+Shift+R".to_string(),
+            hotkey: "Ctrl+Alt".to_string(),
             engine: TranscriptionEngine::Offline,
             model: "base.en".to_string(),
             language: "en".to_string(),
